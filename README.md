@@ -1,6 +1,8 @@
-# SLAM Robot — ROS 2 differential-drive robot with LiDAR SLAM
+<img src="docs/images/pathik_logo.svg" width="72" align="right" alt="Pathik logo">
 
-An indoor mobile robot that maps a building with **Cartographer SLAM**, remembers **named places**,
+# Pathik: LLM-augmented indoor service robot (ROS 2, LiDAR SLAM)
+
+**Pathik** is an indoor mobile robot that maps a building with **Cartographer SLAM**, remembers **named places**,
 plans **routes around walls (A\*)**, takes **plain-English / Hinglish commands**, typed or spoken
 (Groq LLM with an offline fallback), runs a **priority mission queue**, **recovers from failures** (an LLM
 picks from a fixed menu of safe actions, rules when offline), **docks nose-first on an ArUco marker**, avoids
@@ -11,8 +13,8 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 |---|---|
 | Compute | Raspberry Pi 4, Ubuntu 22.04, ROS 2 Humble (headless) |
 | LiDAR | Slamtec RPLiDAR A1M8, 360°, 10 Hz, 12 m |
-| Low-level | ESP32-S3-DevKitC-1, firmware v2.8 (`firmware/robot_esp32s3`, on the Pi's GPIO UART `/dev/ttyAMA0`) or classic ESP32, v2.5 (`firmware/robot_esp32_classic`, USB): motor PWM, quadrature encoders, PI wheel-speed loop, RC input, docking mode, I2C scan |
-| Drive | 2 × DC gear motors with encoders (~4970 ticks/rev), BTS7960 H-bridges, 125 mm wheels, 300 mm track |
+| Low-level | ESP32-S3-DevKitC-1, firmware v2.9 (`firmware/robot_esp32s3`, on the Pi's GPIO UART `/dev/ttyAMA0`) or classic ESP32, v2.5 (`firmware/robot_esp32_classic`, USB): motor PWM, quadrature encoders, PI wheel-speed loop, RC input, docking mode, I2C scan |
+| Drive | 2 × DC gear motors with encoders (~4970 ticks/rev), BTS7960 H-bridges, 125 mm wheels, 294 mm track |
 | Manual | FlySky FS-i6 + FS-iA6 receiver (always overrides software) |
 | Extra sensors (v2.2) | MPU-6050 gyro (heading), 3× HC-SR04 (low obstacles), mushroom e-stop (hardware cut + sense): [hardware/sensors.md](hardware/sensors.md) |
 | SLAM | Cartographer 2D (LiDAR + odometry, or LiDAR-only fallback) |
@@ -20,8 +22,24 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 | Voice | USB sound card, push-to-talk button (Pi GPIO17), Groq Whisper / Vosk offline, Piper voice ([docs/STEPS_voice.md](docs/STEPS_voice.md)) |
 | Wiring | every wire, both ends: [hardware/CONNECTIONS_esp32s3.md](hardware/CONNECTIONS_esp32s3.md) |
 
+## Pathik
+
+| The robot | First mapping run |
+|---|---|
+| ![Pathik: two-deck frame, RPLiDAR on top, Raspberry Pi, ESP32-S3 and motor drivers on the lower deck](hardware/photos/pathik_robot.jpg) | ![Early mapping run with the laptop on board](hardware/photos/pathik_first_mapping.jpg) |
+| 46 × 46 cm two-deck body, LiDAR on top, electronics on the lower deck | Mapping with the laptop on board, live map on screen |
+
+![Cartographer building the department map, seen in RViz on the laptop](docs/images/pathik_map_rviz.jpg)
+<sub>Cartographer building the map in real time (RViz on the laptop over Ethernet).</sub>
+
+![Pathik app: Home, Map and Send screens](docs/images/pathik_app.jpg)
+<sub>Pathik app (Android APK or any browser): Home status card, Map with places, rooms and map tools, Send by voice or text. Screens from `tools/dashboard_sim.py`.</sub>
+
+![Head mode: the phone on the robot shows Pathik's face with Go, Deliver, Ask, Speak and STOP](docs/images/pathik_face.jpg)
+<sub>Head mode: a phone mounted on the robot becomes its face and kiosk (Go, Deliver, Ask, Speak, STOP).</sub>
+
 ![Web dashboard: live map, LiDAR scan, robot trail and a goal being driven to](docs/images/dashboard.png)
-<sub>Web app (here on `tools/dashboard_sim.py`): planned route, place pins, natural-language command, mission queue, LiDAR, e-stop.</sub>
+<sub>Classic web dashboard: planned route, place pins, natural-language command, mission queue, LiDAR, e-stop.</sub>
 
 ## Architecture
 
@@ -56,7 +74,7 @@ stale SLAM pose → goal controller stops in 0.6 s.
 ## Repository layout
 
 ```
-firmware/robot_esp32s3/      ESP32-S3 sketch v2.8 (the robot's board; Pi link on the GPIO UART)
+firmware/robot_esp32s3/      ESP32-S3 sketch v2.9 (the robot's board; Pi link on the GPIO UART)
 firmware/robot_esp32_classic/ classic ESP32 sketch v2.5 (USB link)   · firmware/robot_esp32/: legacy v2.2
 ros2_ws/src/lidar_robot/     ROS 2 package (ament_python)
   lidar_robot/               esp32_bridge, navigator, dashboard, goal_controller, vision, voice (+ pure-Python logic:
@@ -74,7 +92,7 @@ results/                     evaluation output (recovery_eval.md)
 scripts/mcp_server.py        MCP server: AI assistants (Claude) can drive the robot ([docs/mcp.md](docs/mcp.md))
 rviz/robot.rviz              RViz2 layout for the laptop
 udev/ scripts/               stable /dev names, laptop ethernet setup, systemd autostart
-hardware/                    pin map, wiring, BOM, CAD, photos
+hardware/                    pin map, wiring, sensors, battery + dock, photos
 docs/                        START_TODAY (do this first), deploy, calibration, navigation (app + API), exploration, remote access,
                              mobile app, troubleshooting, roadmap
 maps/                        saved maps (.pgm + .yaml)
@@ -117,21 +135,18 @@ No robot? `python3 tools/dashboard_sim.py` runs the app against a simulated robo
 
 ## Status
 
-Done and verified on the robot (classic ESP32 build, Oct 2026):
-- [x] LiDAR → Cartographer → live map (15.5 × 12.2 m floor), ESP32 link ~50 Hz, encoder odometry, ultrasonics
-- [x] Navigator driving: places, A* routes, path following, priority mission queue, NL commands
-- [x] Pathik app on the phone; ESP32-S3 v2.6 on the Pi's GPIO UART (ODM / US lines verified on `/dev/ttyAMA0`)
+Verified on the robot:
+- [x] LiDAR + Cartographer mapping on the Pi; the CSE department floor mapped (Nov 2026)
+- [x] ESP32-S3 firmware on the Pi's GPIO UART: `/odom` 50 Hz, encoder odometry, MPU-6050 heading, ultrasonics
+- [x] Navigator driving: places, A* routes, path following, priority mission queue, plain-English / Hinglish commands
+- [x] Groq LLM commands on the robot ("Test AI" ~0.8 s), push-to-talk voice with Whisper, answers from the department notebook
+- [x] Pathik app on Android, remote access over Tailscale (private and public link with logins)
 
-Done in code + tests, still to be tried on the robot (see [docs/WORK_LEFT.md](docs/WORK_LEFT.md)):
-- [x] Logins with roles (staff / operator / admin), Docker image + CI, MCP server
-- [x] Real body shape in planning, 3-point turns, battery + dock, rooms with contents, schedules, "why did you stop?", mission log
-- [x] Camera people avoidance (Camera Module 3 + YOLO11n, LiDAR distance) + camera view in the app
-- [x] Frontier exploration (Map by itself), Tuning Lab, remote access over Tailscale (+ Funnel, slow-link joystick pause)
-- [x] Redesigned app (Home · Send · Map · Drive · Operate; every old feature kept: [docs/APP_FEATURES.md](docs/APP_FEATURES.md))
+Done in code + tests, still to be tried on the robot:
+- [x] Front docking on an ArUco marker with dock-contact sensing (firmware v2.9), Nav2 as a switchable backend
 - [x] LLM error recovery with a fixed safe-action menu + rules fallback (sim: rules 6/6 vs no recovery 1/6)
-- [x] Front docking on an ArUco marker (firmware docking mode), voice push-to-talk + Piper, URDF model
-- [ ] On the robot: IMU on the S3 (v2.7 `I` scan), footprint + wheel separation + camera mount measured,
-      dock, voice and recovery tried on the real floor (checklist: [docs/STEPS_next_run.md](docs/STEPS_next_run.md))
+- [x] Camera person-vs-object blocking ("Excuse me, may I pass?"), guide mode for visitors, glass doors / door marking, start position per saved map, warmer chat in Hindi and English
+- [ ] 100-trip reliability trial (checklist: [docs/STEPS_lab_tests.md](docs/STEPS_lab_tests.md))
 
 ## Tests
 
