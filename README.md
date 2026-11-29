@@ -32,9 +32,12 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 
 ### The maps it uses
 
-| Department map (Cartographer) | A trip on the map |
-|---|---|
-| ![Cartographer map of the CSE department: corridors, labs and cabins](docs/images/map_department.jpg) | ![Planned route from the corridor to a cabin, with labs and places marked](docs/images/map_route.jpg) |
+![The CSE department map Pathik uses: labs, faculty cabins, corridor, entrance and storage area, with rooms outlined and places marked](docs/images/map_department.jpg)
+<sub>The department map in the Pathik app: CSE Lab 1-3, faculty cabins, corridor, department entrance and storage area, with rooms outlined and places marked.</sub>
+
+| A trip on the map |
+|---|
+| ![Planned route from the corridor to a cabin, with labs and places marked](docs/images/map_route.jpg) |
 
 | App: the robot on the department map | App: rooms and cabins to send it to |
 |---|---|
