@@ -32,7 +32,7 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 
 ### The maps it uses
 
-![The CSE department map Pathik uses: labs, faculty cabins, corridor, entrance and storage area, with rooms outlined and places marked](docs/images/map_department.jpg)
+![The CSE department map Pathik uses: labs, faculty cabins, corridor, entrance and storage area, with rooms outlined and places marked](docs/images/map_department_app.jpg)
 <sub>The department map in the Pathik app: CSE Lab 1-3, faculty cabins, corridor, department entrance and storage area, with rooms outlined and places marked.</sub>
 
 | A trip on the map |
