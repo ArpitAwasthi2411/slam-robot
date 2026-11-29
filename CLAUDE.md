@@ -84,7 +84,7 @@ MCP server so AI assistants can drive it, Docker + CI/CD deployment.
 
 ## Current status (update every session)
 
-Next lab day: **`docs/STEPS_lab_tests.md`** (find where it lags: wheels, drift, CPU while driving, loop rates, 10 trips, recovery); before that **`docs/STEPS_lab_19nov.md`** (laptop mapping of the department, encoder check, CPU report); INA226/dock in `docs/STEPS_lab_18nov.md`; before that `docs/STEPS_lab_16nov.md` (everything since 2 Nov, with a results table). Full task list with owners and ready-to-paste prompts: **`docs/WORK_LEFT.md`**. Keys/accounts and where they go
+Next lab day: **`docs/STEPS_lab_tests.md`** (find where it lags: wheels, drift, CPU while driving, loop rates, 10 trips, recovery); before that **`docs/STEPS_lab_19nov.md`** (laptop mapping of the department, encoder check, CPU report); INA226/dock in `docs/STEPS_lab_18nov.md`; before that `docs/STEPS_lab_16nov.md` (everything since 2 Nov, with a results table). Task list with owners and prompts: kept outside the repo (Arpit has WORK_LEFT.md; not public). Keys/accounts and where they go
 in `~/robot.env`: **`docs/KEYS.md`**. Robot test steps for phases 0-6: **`docs/STEPS_next_run.md`**.
 
 **Last updated: 2026-11-28**
@@ -136,7 +136,7 @@ Deadlines: ROSCon India proposal **8 Nov 2026**; IndiaAI Fellowship **30 Nov 202
 
 ## Session log (newest first, one line each)
 
-- 2026-11-29 (docs): README is now Pathik's: logo, photos (hardware/photos/pathik_robot.jpg, pathik_first_mapping.jpg, EXIF stripped), RViz map photo, app strip + head-mode face from dashboard_sim (docs/images/pathik_*), firmware v2.9, 294 mm track, Status split into verified on the robot / in code.
+- 2026-11-29 (docs): README shows only the real Pathik: hardware/photos/pathik*.jpg (branded body, front, corridor) and real maps/app screens in docs/images (map_department, map_route, app_map, app_rooms, kiosk_face, kiosk_guide), EXIF stripped; simulator and old-frame pictures removed. Internal notes (WORK_LEFT.md, CLOUD_SESSION_PROMPT.md) taken out of the public repo. Firmware v2.9, 294 mm track, Status split into verified / in code.
 - 2026-11-28 (icon): app icon = the Pathik "P" logo from the robot (navy stem, orange map-pin bowl, teal route dots) on white: android ic_launcher_fg.xml (vector, 0.85 in the safe zone, bg pathik_icon_bg #FFFFFF) + web/app/icon.svg (tab icon). Robot Wi-Fi on the Pi: sir's hotspot = robot-hotspot (20), Pathik-Master 15, Pathik-Robot 9, a personal one 8 (passwords only on the Pi).
 - 2026-11-28: mapping bent / "forgot" walls (robot drawn somewhere else after one bad moment: dropped scan, odometry burst, slip in a turn). cartographer_odom.lua: small online correlative search back on (+-8 cm / +-6 deg, translation_delta_cost 10, so it cannot slide along corridors), loop closure min_score 0.76 (0.72). Not run on the robot yet. Start position card needs APK Pathik-49+ and a frozen map.
 - 2026-11-27 (feelings): asked about its creators / team leaving, Pathik answered flatly (3-sentence cap, factual notes). Chat rule 8: warm, personal answers about its team, up to 5 sentences, feelings allowed, facts only from the notebook; MAX_REPLY 600 (420). Richer creator notes go in ~/maps/info.txt on the Pi (not in the repo). Rear ultrasonic planned: ECHO on the BSS138's free HV4/LV4 channel (no new shifter); pins + firmware not done yet.

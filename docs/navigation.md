@@ -3,7 +3,7 @@
 Everything here runs on the Pi with **no internet and no Nav2 install**. It's built into the
 `navigator` node, which `bringup.launch.py` starts by default (`nav_mode:=planner`).
 
-![Dashboard: route preview, queued mission, places](images/dashboard.png)
+![Route preview on the department map](images/map_route.jpg)
 
 ## The workflow (once encoder odometry is calibrated)
 

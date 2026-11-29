@@ -22,7 +22,7 @@
    when low, docks nose-first on the ArUco marker and confirms by charging current ([docs/docking.md](docking.md)).
 
 ## Later (project polish / report)
-9. **RC mode switch on CH5/CH6** (docs/WORK_LEFT.md A9): a physical MANUAL / AUTO / E-STOP switch on the transmitter
+9. **RC mode switch on CH5/CH6**: a physical MANUAL / AUTO / E-STOP switch on the transmitter
    (one more GPIO + a few lines in `loop()`).
 10. **ros2_control + diff_drive_controller** with a hardware interface for the ESP32: the
     "industry-standard" way, and good for the report.

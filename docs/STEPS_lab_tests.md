@@ -1,7 +1,7 @@
 # Lab tests: where is Pathik lagging?
 
 One sheet, run top to bottom (about 2 hours). Each test says **what to do**, **what to write down** and
-**what counts as good**. Fill the results table at the end and send it (or photos of the screens) to Claude.
+**what counts as good**. Fill the results table at the end and keep it with the photos of the screens.
 
 Before you start: battery full (BAT in the app ≥ 12.0 V), robot on the department map in **localization**
 (`cat ~/maps/map_mode.json` must not say `mapping`), one phone connected, camera view closed unless a test asks.

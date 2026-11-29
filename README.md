@@ -24,22 +24,27 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 
 ## Pathik
 
-| The robot | First mapping run |
+![Pathik in the CSE department: white 46 cm body, RPLiDAR on top, camera and speakers in front, Pathik logo on the sides](hardware/photos/pathik.jpg)
+
+| Front | In the corridor |
 |---|---|
-| ![Pathik: two-deck frame, RPLiDAR on top, Raspberry Pi, ESP32-S3 and motor drivers on the lower deck](hardware/photos/pathik_robot.jpg) | ![Early mapping run with the laptop on board](hardware/photos/pathik_first_mapping.jpg) |
-| 46 × 46 cm two-deck body, LiDAR on top, electronics on the lower deck | Mapping with the laptop on board, live map on screen |
+| ![Pathik from the front](hardware/photos/pathik_front.jpg) | ![Pathik driving down a department corridor](hardware/photos/pathik_corridor.jpg) |
 
-![Cartographer building the department map, seen in RViz on the laptop](docs/images/pathik_map_rviz.jpg)
-<sub>Cartographer building the map in real time (RViz on the laptop over Ethernet).</sub>
+### The maps it uses
 
-![Pathik app: Home, Map and Send screens](docs/images/pathik_app.jpg)
-<sub>Pathik app (Android APK or any browser): Home status card, Map with places, rooms and map tools, Send by voice or text. Screens from `tools/dashboard_sim.py`.</sub>
+| Department map (Cartographer) | A trip on the map |
+|---|---|
+| ![Cartographer map of the CSE department: corridors, labs and cabins](docs/images/map_department.jpg) | ![Planned route from the corridor to a cabin, with labs and places marked](docs/images/map_route.jpg) |
 
-![Head mode: the phone on the robot shows Pathik's face with Go, Deliver, Ask, Speak and STOP](docs/images/pathik_face.jpg)
-<sub>Head mode: a phone mounted on the robot becomes its face and kiosk (Go, Deliver, Ask, Speak, STOP).</sub>
+| App: the robot on the department map | App: rooms and cabins to send it to |
+|---|---|
+| ![Pathik app showing the robot, places, route and charging dock on the department map](docs/images/app_map.jpg) | ![Pathik app list of rooms: faculty cabins, Lab 1, Lab 2 and more](docs/images/app_rooms.jpg) |
 
-![Web dashboard: live map, LiDAR scan, robot trail and a goal being driven to](docs/images/dashboard.png)
-<sub>Classic web dashboard: planned route, place pins, natural-language command, mission queue, LiDAR, e-stop.</sub>
+### Head mode (the phone on the robot)
+
+| Face | Guide mode for visitors |
+|---|---|
+| ![Pathik's face with Go, Deliver, Ask, Speak and STOP](docs/images/kiosk_face.jpg) | ![Guide mode: visitors pick a room and Pathik shows them the way](docs/images/kiosk_guide.jpg) |
 
 ## Architecture
 
@@ -89,7 +94,7 @@ tools/                       serial_probe.py (debug/calibrate ESP32), dashboard_
                              link_doctor.sh, robot_check.sh, eval_nav.py, eval_commands.py, eval_recovery.py,
                              marker_webcam.py (dock marker on a laptop webcam / print it)
 results/                     evaluation output (recovery_eval.md)
-scripts/mcp_server.py        MCP server: AI assistants (Claude) can drive the robot ([docs/mcp.md](docs/mcp.md))
+scripts/mcp_server.py        MCP server: AI assistants can drive the robot ([docs/mcp.md](docs/mcp.md))
 rviz/robot.rviz              RViz2 layout for the laptop
 udev/ scripts/               stable /dev names, laptop ethernet setup, systemd autostart
 hardware/                    pin map, wiring, sensors, battery + dock, photos
