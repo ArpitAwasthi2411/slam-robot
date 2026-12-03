@@ -30,6 +30,13 @@ internet) or RViz. Wheel-encoder odometry comes from an ESP32.
 |---|---|
 | ![Pathik from the front](hardware/photos/pathik_front.jpg) | ![Pathik driving down a department corridor](hardware/photos/pathik_corridor.jpg) |
 
+### Demo video (1.5 min, with narration)
+
+[![Watch the Pathik demo: voice commands, guide mode, A* planning on its LiDAR map, a corridor trip and the team](docs/images/pathik_demo_thumb.jpg)](docs/videos/pathik_demo.mp4)
+
+<sub>Voice commands in English / Hinglish, what Pathik can do, A\* planning on the map it built, how it knows where it is,
+LLM recovery, a real corridor trip (sped up), and the team. [Open the video](docs/videos/pathik_demo.mp4).</sub>
+
 ### The maps it uses
 
 ![The CSE department map Pathik uses: labs, faculty cabins, corridor, entrance and storage area, with rooms outlined and places marked](docs/images/map_department_app.jpg)
